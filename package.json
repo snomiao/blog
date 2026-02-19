@@ -1,0 +1,31 @@
+{
+  "name": "blog",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "prepare": "simple-git-hooks"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "lint-staged": {
+    "*.{js,ts,jsx,tsx,mjs,cjs,astro}": ["oxlint --fix", "oxfmt --write"]
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.13",
+    "@astrojs/rss": "^4.0.15",
+    "@astrojs/sitemap": "^3.7.0",
+    "astro": "^5.17.1",
+    "sharp": "^0.34.3"
+  },
+  "devDependencies": {
+    "lint-staged": "^16.2.7",
+    "oxfmt": "^0.33.0",
+    "oxlint": "^1.48.0",
+    "simple-git-hooks": "^2.13.1"
+  }
+}
