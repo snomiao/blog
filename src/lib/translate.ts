@@ -1,7 +1,6 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { generateText } from "ai";
+import { openai } from "@ai-sdk/openai";
 import { getLangDisplayName } from "./languages";
-
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 export interface TranslationResult {
   translatedTitle: string;
@@ -17,9 +16,8 @@ export async function translatePost(
 ): Promise<TranslationResult> {
   const langName = getLangDisplayName(targetLang);
 
-  const message = await client.messages.create({
-    model: "claude-haiku-4-5-20251101",
-    max_tokens: 8192,
+  const { text } = await generateText({
+    model: openai("gpt-4o-mini"),
     system: `You are a professional translator. Translate the following blog post from English to ${langName}.
 
 Rules:
@@ -37,15 +35,8 @@ Rules:
 
 ---CONTENT---
 <translated markdown content>`,
-    messages: [
-      {
-        role: "user",
-        content: `---TITLE---\n${title}\n\n---DESCRIPTION---\n${description}\n\n---CONTENT---\n${markdownContent}`,
-      },
-    ],
+    prompt: `---TITLE---\n${title}\n\n---DESCRIPTION---\n${description}\n\n---CONTENT---\n${markdownContent}`,
   });
-
-  const text = message.content[0]?.type === "text" ? message.content[0].text : "";
 
   const titleMatch = text.match(/---TITLE---\s*\n([\s\S]*?)(?=\n---DESCRIPTION---|$)/);
   const descMatch = text.match(/---DESCRIPTION---\s*\n([\s\S]*?)(?=\n---CONTENT---|$)/);
