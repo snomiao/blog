@@ -15,9 +15,10 @@ import { isValidLang, SUPPORTED_LANGUAGES } from "@/lib/languages";
 import { getPost, getPostSlugs } from "@/lib/posts";
 import { translatePost } from "@/lib/translate";
 
-// Cache forever once generated; rebuild from git after commit-back
-export const revalidate = false;
-// Allow any [lang] to trigger ISR on first hit
+// Force dynamic so after() fires reliably.
+// Once commit-back pushes the translation to GitHub, Vercel rebuilds and
+// generateStaticParams includes the new slug → page becomes truly static.
+export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
 interface PageProps {
