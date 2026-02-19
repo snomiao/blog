@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  outputFileTracingRoot: "/code/snomiao/blog.snomiao.com/tree/main",
+  outputFileTracingIncludes: {
+    "/[lang]/blog/[slug]": ["./content/**/*"],
+  },
 };
 
 export default nextConfig;
