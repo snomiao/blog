@@ -17,6 +17,7 @@ export const SUPPORTED_LANGUAGES: Record<string, string> = {
   vi: "Vietnamese",
   th: "Thai",
   id: "Indonesian",
+  he: "Hebrew",
 };
 
 function normalizeLangCode(code: string): string {

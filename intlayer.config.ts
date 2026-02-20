@@ -22,6 +22,7 @@ const config: IntlayerConfig = {
       Locales.VIETNAMESE,
       Locales.THAI,
       Locales.INDONESIAN,
+      Locales.HEBREW,
     ],
     defaultLocale: Locales.ENGLISH,
   },
