@@ -2,13 +2,26 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { FormattedDate } from "@/components/FormattedDate";
 import { Header } from "@/components/Header";
+import { useIntlayer } from "next-intlayer/server";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "About snomiao",
-};
+interface PageProps {
+  params: Promise<{ locale: string }>;
+}
 
-export default function AboutPage() {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  await params; // Ensure params is awaited
+  const { title, description } = useIntlayer("pages").about;
+
+  return {
+    title,
+    description,
+  };
+}
+
+export default async function AboutPage({ params }: PageProps) {
+  await params;
+  const { title, content } = useIntlayer("pages").about;
+
   return (
     <>
       <Header />
@@ -19,10 +32,10 @@ export default function AboutPage() {
               <div className="post-date">
                 <FormattedDate date={new Date("2025-01-01")} />
               </div>
-              <h1>About</h1>
+              <h1>{title}</h1>
               <hr />
             </div>
-            <p>Hi, I&apos;m snomiao. This is my personal blog.</p>
+            <p>{content}</p>
           </div>
         </article>
       </main>

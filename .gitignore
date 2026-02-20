@@ -1,6 +1,7 @@
 # build output
 .next/
 dist/
+.intlayer/
 
 # dependencies
 node_modules/

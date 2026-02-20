@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
+import { withIntlayer } from "next-intlayer/server";
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
-    "/[lang]/blog/[slug]": ["./content/**/*"],
+    "/[locale]/blog/[slug]": ["./content/**/*"],
   },
 };
 
-export default nextConfig;
+export default withIntlayer(nextConfig);

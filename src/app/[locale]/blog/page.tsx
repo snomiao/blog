@@ -4,14 +4,26 @@ import { Footer } from "@/components/Footer";
 import { FormattedDate } from "@/components/FormattedDate";
 import { Header } from "@/components/Header";
 import { getAllEnglishPosts } from "@/lib/posts";
+import { useIntlayer } from "next-intlayer/server";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "snomiao's blog posts",
-};
+interface PageProps {
+  params: Promise<{ locale: string }>;
+}
 
-export default async function BlogListPage() {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  await params;
+  const { title, description } = useIntlayer("pages").blog;
+
+  return {
+    title,
+    description,
+  };
+}
+
+export default async function BlogListPage({ params }: PageProps) {
+  const { locale } = await params;
   const posts = await getAllEnglishPosts();
+  const { noPosts } = useIntlayer("pages").blog;
 
   return (
     <>
@@ -21,7 +33,7 @@ export default async function BlogListPage() {
           <ul className="post-list">
             {posts.map((post) => (
               <li key={post.slug}>
-                <Link href={`/blog/${post.slug}/`}>
+                <Link href={`/${locale}/blog/${post.slug}/`}>
                   <h4 className="title">{post.title}</h4>
                   <p className="date">
                     <FormattedDate date={post.pubDate} />
@@ -30,7 +42,7 @@ export default async function BlogListPage() {
               </li>
             ))}
           </ul>
-          {posts.length === 0 && <p>No posts yet.</p>}
+          {posts.length === 0 && <p>{noPosts}</p>}
         </section>
       </main>
       <Footer />

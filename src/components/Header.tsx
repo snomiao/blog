@@ -1,20 +1,24 @@
 import Link from "next/link";
+import { useIntlayer, useLocale } from "next-intlayer/server";
 
 export function Header() {
+  const { siteName, home, blog, about, githubLabel } = useIntlayer("navigation");
+  const { locale } = useLocale();
+
   return (
     <header>
       <nav>
         <h2>
-          <Link href="/">snomiao blog</Link>
+          <Link href={`/${locale}`}>{siteName}</Link>
         </h2>
         <div className="internal-links">
-          <Link href="/">Home</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href="/about">About</Link>
+          <Link href={`/${locale}`}>{home}</Link>
+          <Link href={`/${locale}/blog`}>{blog}</Link>
+          <Link href={`/${locale}/about`}>{about}</Link>
         </div>
         <div className="social-links">
           <a href="https://github.com/snomiao" target="_blank" rel="noreferrer">
-            <span className="sr-only">snomiao on GitHub</span>
+            <span className="sr-only">{githubLabel}</span>
             <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32">
               <path
                 fill="currentColor"

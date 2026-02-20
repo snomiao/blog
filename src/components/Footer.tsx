@@ -1,11 +1,16 @@
+import { useIntlayer } from "next-intlayer/server";
+
 export function Footer() {
   const year = new Date().getFullYear();
+  const { copyright } = useIntlayer("footer");
+  const { githubLabel } = useIntlayer("navigation");
+
   return (
     <footer>
-      &copy; {year} snomiao. All rights reserved.
+      &copy; {year} {copyright}
       <div className="social-links">
         <a href="https://github.com/snomiao" target="_blank" rel="noreferrer">
-          <span className="sr-only">snomiao on GitHub</span>
+          <span className="sr-only">{githubLabel}</span>
           <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32">
             <path
               fill="currentColor"
