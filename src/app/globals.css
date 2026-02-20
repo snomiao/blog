@@ -233,3 +233,32 @@ footer .social-links a:hover { color: rgb(var(--gray-dark)); }
   padding: 0.5em 1em;
   margin-bottom: 1em;
 }
+
+/* RTL Language Support */
+[dir="rtl"] body {
+  text-align: right;
+}
+
+[dir="rtl"] nav {
+  direction: rtl;
+}
+
+[dir="rtl"] .internal-links,
+[dir="rtl"] .social-links {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .post-list li {
+  text-align: right;
+}
+
+[dir="rtl"] .prose {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Streaming cursor for RTL */
+[dir="rtl"] .streaming-cursor {
+  margin-right: 0.2em;
+  margin-left: 0;
+}

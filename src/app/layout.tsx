@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { IntlayerClientProvider } from "next-intlayer";
-import { IntlayerServerProvider } from "next-intlayer/server";
+import { IntlayerServerProvider, useLocale } from "next-intlayer/server";
 
 export const metadata: Metadata = {
   title: {
@@ -12,11 +12,16 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://blog.snomiao.com"),
 };
 
+const RTL_LOCALES = ["ar", "he"];
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const { locale } = useLocale();
+  const dir = RTL_LOCALES.includes(locale) ? "rtl" : "ltr";
+
   return (
     <IntlayerServerProvider>
       <IntlayerClientProvider>
-        <html>
+        <html lang={locale} dir={dir}>
           <head>
             <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
             <link rel="icon" href="/favicon.ico" />
