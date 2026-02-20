@@ -1,17 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { after } from "next/server";
-import { remark } from "remark";
-import remarkGfm from "remark-gfm";
-import remarkHtml from "remark-html";
 import { Footer } from "@/components/Footer";
 import { FormattedDate } from "@/components/FormattedDate";
 import { Header } from "@/components/Header";
-import { buildTranslatedMarkdown, commitTranslationToGitHub } from "@/lib/github";
+import { StreamingTranslation } from "@/components/StreamingTranslation";
 import { isValidLang } from "@/lib/languages";
 import { getPost, getPostSlugs } from "@/lib/posts";
-import { translatePost } from "@/lib/translate";
 import { useIntlayer } from "next-intlayer/server";
 import { getConfiguration } from "intlayer";
 
@@ -76,8 +71,6 @@ function TranslationSkeleton() {
 }
 
 async function PostContent({ locale, slug }: { locale: string; slug: string }) {
-  const { translationError } = useIntlayer("pages").translation;
-
   // For English, render directly (no translation)
   if (locale === "en") {
     const post = await getPost("en", slug);
@@ -85,7 +78,7 @@ async function PostContent({ locale, slug }: { locale: string; slug: string }) {
     return <div dangerouslySetInnerHTML={{ __html: post.contentHtml }} />;
   }
 
-  // For other locales, check if valid and attempt translation
+  // For other locales, check if valid
   if (!isValidLang(locale)) notFound();
 
   // Fast path: committed translation already on disk (after a rebuild)
@@ -94,47 +87,12 @@ async function PostContent({ locale, slug }: { locale: string; slug: string }) {
     return <div dangerouslySetInnerHTML={{ __html: committed.contentHtml }} />;
   }
 
-  // Fetch English source for translation
+  // Ensure English source exists
   const english = await getPost("en", slug);
   if (!english) notFound();
 
-  // Translate via AI (OpenAI gpt-4o-mini)
-  let translation;
-  try {
-    translation = await translatePost(
-      english.title,
-      english.description,
-      english.rawContent,
-      locale,
-    );
-  } catch (err) {
-    console.error(`[translate] Failed for ${locale}/${slug}:`, err);
-    return (
-      <>
-        <p className="translation-error">{translationError}</p>
-        <div dangerouslySetInnerHTML={{ __html: english.contentHtml }} />
-      </>
-    );
-  }
-
-  // Commit translated markdown to GitHub after response is sent
-  after(async () => {
-    try {
-      const md = buildTranslatedMarkdown(slug, translation, english);
-      await commitTranslationToGitHub(locale, slug, md);
-      console.log(`[commit-back] ${locale}/${slug} committed`);
-    } catch (err) {
-      console.error(`[commit-back] Failed for ${locale}/${slug}:`, err);
-    }
-  });
-
-  // Render translated markdown to HTML
-  const html = await remark()
-    .use(remarkGfm)
-    .use(remarkHtml, { sanitize: false })
-    .process(translation.translatedContent);
-
-  return <div dangerouslySetInnerHTML={{ __html: html.toString() }} />;
+  // Stream the translation to the client
+  return <StreamingTranslation locale={locale} slug={slug} />;
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
