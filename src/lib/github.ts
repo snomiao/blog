@@ -63,7 +63,7 @@ export async function commitTranslationToGitHub(
   }
 
   const body: Record<string, string> = {
-    message: `chore: add ${lang} translation for ${slug}`,
+    message: `chore: add ${lang} translation for ${slug} [skip ci]`,
     content: encodedContent,
     branch: "main",
   };
