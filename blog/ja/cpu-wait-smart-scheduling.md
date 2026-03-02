@@ -165,4 +165,72 @@ await processData();
 ```typescript
 await waitCpu({
   threshold: 50,
-  duration
+  duration: 30,
+  interval: 2,
+  onProgress: (msg) => console.log(msg)
+});
+```
+
+### 統合例
+
+```typescript
+import { waitCpu } from 'cpu-wait';
+
+async function scheduleHeavyWork() {
+  console.log('最適な条件を待っています...');
+  
+  await waitCpu({
+    threshold: 60,
+    duration: 45,
+    onProgress: (message) => {
+      updateStatusBar(`[CPU] ${message}`);
+    }
+  });
+  
+  console.log('重い作業を開始します...');
+  await runExpensiveOperation();
+}
+```
+
+## ユースケース
+
+### CI/CDパイプライン
+
+```yaml
+# GitHub Actions: エージェント容量の待機
+steps:
+  - run: npx cpu-wait -- npm run build
+    name: エージェント準備完了時にビルド
+```
+
+### 開発ワークフロー
+
+```bash
+# ターミナル1: アクティブな開発
+vim src/app.ts
+
+# ターミナル2: テストは入力停止を待つ
+npx cpu-wait --threshold 60 -- npm test
+```
+
+### バッチ処理
+
+```typescript
+// システムを圧迫せずにファイルを処理
+for (const file of files) {
+  await waitCpu({ threshold: 70, duration: 10 });
+  await processFile(file);
+}
+```
+
+### サーバーメンテナンス
+
+```bash
+# トラフィックが少ないときにのみメンテナンスを実行
+npx cpu-wait --threshold 20 --duration 300 -- ./maintenance.sh
+```
+
+### リソースキュー
+
+```typescript
+// CPUに配慮
