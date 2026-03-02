@@ -11,11 +11,15 @@ interface StreamingTranslationProps {
 export function StreamingTranslation({ locale, slug }: StreamingTranslationProps) {
   const [content, setContent] = useState("");
   const [isStreaming, setIsStreaming] = useState(true);
+  const [cacheStatus, setCacheStatus] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchStream = async () => {
       try {
         const response = await fetch(`/api/translate?slug=${slug}&locale=${locale}`);
+
+        // Check cache status from header
+        setCacheStatus(response.headers.get("X-Cache-Status"));
 
         if (!response.ok || !response.body) {
           setIsStreaming(false);
@@ -31,14 +35,7 @@ export function StreamingTranslation({ locale, slug }: StreamingTranslationProps
 
           if (done) {
             setIsStreaming(false);
-
-            // Trigger commit-back after stream completes
-            fetch("/api/commit-translation", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ slug, locale, translatedText: fullText }),
-            }).catch((err) => console.error("Commit-back failed:", err));
-
+            // No commit-back needed - keyv-github handles it in the API
             break;
           }
 
@@ -55,12 +52,18 @@ export function StreamingTranslation({ locale, slug }: StreamingTranslationProps
     fetchStream();
   }, [locale, slug]);
 
-  // Extract just the content section for rendering
-  const contentMatch = content.match(/---CONTENT---\s*\n([\s\S]*?)$/);
-  const markdownContent = contentMatch?.[1] || content;
+  // Extract content after frontmatter (skip the --- delimited section)
+  const frontmatterEnd = content.match(/^---[\s\S]*?---\s*\n/);
+  const markdownContent = frontmatterEnd ? content.slice(frontmatterEnd[0].length) : content;
 
   return (
     <div className="streaming-translation">
+      {cacheStatus === "HIT-FS" && (
+        <div className="cache-status text-sm text-gray-500 mb-2">📁 Cached</div>
+      )}
+      {cacheStatus === "HIT-GH" && (
+        <div className="cache-status text-sm text-gray-500 mb-2">🐙 From GitHub</div>
+      )}
       <Streamdown>{markdownContent}</Streamdown>
       {isStreaming && <span className="streaming-cursor">▊</span>}
     </div>
