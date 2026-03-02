@@ -47,4 +47,51 @@ export function DIE(reason?: string | Error): never {
 
 以下を書くと：
 ```typescript
+const value = possiblyUndefined ?? DIE("error");
+```
+
+TypeScriptは以下と考えます：
+1. `possiblyUndefined`が定義されている場合 → それを返す
+2. `possiblyUndefined`が未定義の場合 → `DIE()`が実行され、決して戻らない
+3. したがって、この行の後、`value`は定義済みの型である必要がある
+
+もはや`string | undefined`ではなく、ただの`string`です。
+
+## 実際の使用例
+
+### 環境変数
+
+```typescript
+const config = {
+  apiKey: process.env.API_KEY ?? DIE("Missing API_KEY"),
+  dbUrl: process.env.DATABASE_URL ?? DIE("Missing DATABASE_URL"),
+  port: parseInt(process.env.PORT ?? DIE("Missing PORT")),
+};
+// すべてのフィールドが未定義でないことが保証されます
+```
+
+### フェッチチェーン
+
+```typescript
+const response = await fetch(url) ?? DIE("Fetch failed");
+const data = await response.json() ?? DIE("Invalid JSON");
+const user = data.users[0] ?? DIE("No users found");
+// 各ステップがインラインで検証されます
+```
+
+### オブジェクトアクセス
+
+```typescript
+const settings = config.settings ?? DIE("Missing settings");
+const theme = settings.theme ?? DIE("Missing theme");
+// ネストされたif文はありません
+```
+
+## DIESバリアント
+
+UIアラートを表示してから停止したいですか？
+
+```typescript
+import { DIES } from "phpdie";
+
 const value
