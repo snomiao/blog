@@ -99,4 +99,70 @@ npx cpu-wait \
 | フラグ | デフォルト | 説明 |
 |------|---------|-------------|
 | `-t, --threshold` | 80 | CPU使用率の閾値 (%) |
-| `-d, --duration` |
+| `-d, --duration` | 60 | CPUが閾値以下でいるべき時間 (秒) |
+| `-i, --interval` | 5 | チェック間隔 (秒) |
+| `-v, --verbose` | off | 詳細な進行状況を表示 |
+| `-q, --quiet` | off | 出力をすべて抑制 |
+
+## 実例
+
+### 利用可能時にビルド
+
+```bash
+# 開発中: コーディングを妨げずにビルド
+npx cpu-wait -- npm run build
+```
+
+### アイドル時にバックアップ
+
+```bash
+# 本当にアイドルの際にのみバックアップを実行
+npx cpu-wait --threshold 30 --duration 120 -- ./backup.sh
+```
+
+### ビデオ処理
+
+```bash
+# 他の作業と競合しない
+npx cpu-wait --threshold 50 -- ffmpeg -i input.mp4 -c:v libx264 output.mp4
+```
+
+### コマンドの連鎖
+
+```bash
+# リソースが空いている時に全パイプラインを実行
+npx cpu-wait -- bash -c "npm test && npm run build && npm run deploy"
+```
+
+### npmスクリプト
+
+```json
+{
+  "scripts": {
+    "build:when-idle": "npx cpu-wait -- npm run build",
+    "test:when-idle": "npx cpu-wait --threshold 70 -- npm test"
+  }
+}
+```
+
+## プログラムAPI
+
+Node.jsアプリケーションでライブラリとして使用：
+
+```typescript
+import { waitCpu } from 'cpu-wait';
+
+// デフォルトで待機
+await waitCpu();
+console.log('CPUが使用可能！');
+
+// 重いコードを実行
+await processData();
+```
+
+### カスタムオプション
+
+```typescript
+await waitCpu({
+  threshold: 50,
+  duration
