@@ -19,6 +19,16 @@ export interface Post {
   rawContent: string;
 }
 
+export async function getRawPost(lang: string, slug: string): Promise<string | null> {
+  const candidates = [
+    path.join(BLOG_DIR, lang, `${slug}.md`),
+    path.join(BLOG_DIR, lang, `${slug}.mdx`),
+  ];
+  const filePath = candidates.find((p) => fs.existsSync(p));
+  if (!filePath) return null;
+  return fs.readFileSync(filePath, "utf-8");
+}
+
 export function getPostSlugs(lang: string): string[] {
   const dir = path.join(BLOG_DIR, lang);
   if (!fs.existsSync(dir)) return [];

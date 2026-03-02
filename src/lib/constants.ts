@@ -86,3 +86,53 @@ export function getLocaleLabel(locale: string): string {
 export function getLangTag(locale: string): string {
   return LANG_TAGS[locale] ?? locale;
 }
+
+// Full language names for translation API
+export const LOCALE_NAMES: Record<string, string> = {
+  zh: "Simplified Chinese",
+  "zh-TW": "Traditional Chinese",
+  ja: "Japanese",
+  ko: "Korean",
+  es: "Spanish",
+  fr: "French",
+  de: "German",
+  ar: "Arabic",
+  pt: "Portuguese",
+  ru: "Russian",
+  hi: "Hindi",
+  it: "Italian",
+  nl: "Dutch",
+  pl: "Polish",
+  tr: "Turkish",
+  vi: "Vietnamese",
+  th: "Thai",
+  id: "Indonesian",
+  he: "Hebrew",
+};
+
+// Date locale mapping
+export function getDateLocale(locale: string): string {
+  const dateLocaleMap: Record<string, string> = {
+    en: "en-US",
+    zh: "zh-CN",
+    "zh-TW": "zh-TW",
+    ja: "ja-JP",
+    ko: "ko-KR",
+    es: "es-ES",
+    fr: "fr-FR",
+    de: "de-DE",
+    ar: "ar-SA",
+    pt: "pt-PT",
+    ru: "ru-RU",
+    hi: "hi-IN",
+    it: "it-IT",
+    nl: "nl-NL",
+    pl: "pl-PL",
+    tr: "tr-TR",
+    vi: "vi-VN",
+    th: "th-TH",
+    id: "id-ID",
+    he: "he-IL",
+  };
+  return dateLocaleMap[locale] || "en-US";
+}
