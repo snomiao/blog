@@ -296,3 +296,23 @@ queue.process(async (job) => {
 npm install -g cpu-wait
 
 # または直接使用
+npx cpu-wait -- your-command
+```
+
+## 哲学
+
+コンピュータは人間を待つべきです、その逆ではありません。
+
+重いタスクは重要ですが、緊急ではないことが多いです。適切な時を待たせましょう。あなたのアクティブな作業が常に優先されます。
+
+---
+
+## 試してみる
+
+**インストール:** `npm install -g cpu-wait`
+
+**GitHub:** [github.com/snomiao/cpu-wait](https://github.com/snomiao/cpu-wait)
+
+---
+
+*Snowstar Miaoは開発者のワークフローを尊重するツールを作成します。*
