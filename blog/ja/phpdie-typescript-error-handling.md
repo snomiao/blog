@@ -94,4 +94,68 @@ UIアラートを表示してから停止したいですか？
 ```typescript
 import { DIES } from "phpdie";
 
-const value
+const value = getValue() ?? DIES(alert, "Something went wrong!");
+// アラートを表示してからスロー
+```
+
+`DIES`は最初に関数を呼び出してからスローします：
+
+```typescript
+export function DIES(alertFn: Function, ...args: any[]): never {
+  alertFn(...args);
+  throw new Error("DIES", { cause: args });
+}
+```
+
+どのアラート関数でも動作します：
+- ブラウザ用の`alert()`
+- ログ用の`console.error()`
+- UIライブラリ用の`toast.error()`
+- モニタリング用の`Sentry.captureException()`
+
+## 比較
+
+### phpdieなし
+
+```typescript
+const apiKey = process.env.API_KEY;
+if (!apiKey) {
+  throw new Error("Missing API_KEY");
+}
+// これでapiKeyはstring
+
+const dbUrl = process.env.DATABASE_URL;
+if (!dbUrl) {
+  throw new Error("Missing DATABASE_URL");
+}
+// これでdbUrlはstring
+```
+
+2つの変数で8行。
+
+### phpdieあり
+
+```typescript
+const apiKey = process.env.API_KEY ?? DIE("Missing API_KEY");
+const dbUrl = process.env.DATABASE_URL ?? DIE("Missing DATABASE_URL");
+```
+
+2行。同じ型安全性。
+
+## インストール
+
+```bash
+npm install phpdie
+```
+
+```typescript
+import { DIE, DIES } from "phpdie";
+```
+
+## 使用する場合
+
+**適している用途：**
+- 必須の環境変数
+- 設定の検証
+- 早期終了のアサーション
+- パイプ
