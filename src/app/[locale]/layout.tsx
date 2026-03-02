@@ -1,5 +1,7 @@
 import { ReactNode } from "react";
 import { getConfiguration } from "intlayer";
+import { IntlayerServerProvider } from "next-intlayer/server";
+import { isRTL, getLangTag } from "@/lib/constants";
 
 interface LocaleLayoutProps {
   children: ReactNode;
@@ -12,6 +14,15 @@ export async function generateStaticParams() {
 }
 
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
-  await params; // Ensure params is consumed
-  return children;
+  const { locale } = await params;
+  const dir = isRTL(locale) ? "rtl" : "ltr";
+  const lang = getLangTag(locale);
+
+  return (
+    <IntlayerServerProvider locale={locale}>
+      <div lang={lang} dir={dir}>
+        {children}
+      </div>
+    </IntlayerServerProvider>
+  );
 }

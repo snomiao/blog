@@ -41,7 +41,7 @@ export async function commitTranslationToGitHub(
     throw new Error("GITHUB_TOKEN and GITHUB_REPO env vars are required");
   }
 
-  const filePath = `content/blog/${lang}/${slug}.md`;
+  const filePath = `blog/${lang}/${slug}.md`;
   const apiUrl = `${GITHUB_API}/repos/${repo}/contents/${filePath}`;
   const encodedContent = Buffer.from(markdownContent, "utf-8").toString("base64");
 

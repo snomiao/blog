@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { FormattedDate } from "@/components/FormattedDate";
 import { Header } from "@/components/Header";
 import { getAllEnglishPosts } from "@/lib/posts";
+import { generateBlogIndexHreflang } from "@/lib/hreflang";
 import { useIntlayer } from "next-intlayer/server";
 
 interface PageProps {
@@ -11,12 +12,14 @@ interface PageProps {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  await params;
+  const { locale } = await params;
   const { title, description } = useIntlayer("pages").blog;
+  const hreflang = generateBlogIndexHreflang(locale);
 
   return {
     title,
     description,
+    ...hreflang,
   };
 }
 

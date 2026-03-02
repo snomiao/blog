@@ -5,7 +5,7 @@ import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
 
-const CONTENT_DIR = path.join(process.cwd(), "content", "blog");
+const BLOG_DIR = path.join(process.cwd(), "blog");
 
 export interface Post {
   slug: string;
@@ -20,7 +20,7 @@ export interface Post {
 }
 
 export function getPostSlugs(lang: string): string[] {
-  const dir = path.join(CONTENT_DIR, lang);
+  const dir = path.join(BLOG_DIR, lang);
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
@@ -30,8 +30,8 @@ export function getPostSlugs(lang: string): string[] {
 
 export async function getPost(lang: string, slug: string): Promise<Post | null> {
   const candidates = [
-    path.join(CONTENT_DIR, lang, `${slug}.md`),
-    path.join(CONTENT_DIR, lang, `${slug}.mdx`),
+    path.join(BLOG_DIR, lang, `${slug}.md`),
+    path.join(BLOG_DIR, lang, `${slug}.mdx`),
   ];
   const filePath = candidates.find((p) => fs.existsSync(p));
   if (!filePath) return null;

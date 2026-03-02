@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { StreamingTranslation } from "@/components/StreamingTranslation";
 import { isValidLang } from "@/lib/languages";
 import { getPost, getPostSlugs } from "@/lib/posts";
+import { generateBlogPostHreflang } from "@/lib/hreflang";
 import { useIntlayer } from "next-intlayer/server";
 import { getConfiguration } from "intlayer";
 
@@ -38,21 +39,22 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
+  const hreflang = generateBlogPostHreflang(locale, slug);
 
   // For English, just use the English post
   if (locale === "en") {
     const post = await getPost("en", slug);
     if (!post) return {};
-    return { title: post.title, description: post.description };
+    return { title: post.title, description: post.description, ...hreflang };
   }
 
   // For other locales, check committed translation first, otherwise use English
   const committed = await getPost(locale, slug);
-  if (committed) return { title: committed.title, description: committed.description };
+  if (committed) return { title: committed.title, description: committed.description, ...hreflang };
 
   const english = await getPost("en", slug);
   if (!english) return {};
-  return { title: english.title, description: english.description };
+  return { title: english.title, description: english.description, ...hreflang };
 }
 
 function TranslationSkeleton() {
