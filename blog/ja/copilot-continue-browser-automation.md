@@ -182,3 +182,66 @@ Chrome拡張機能としても利用可能です：
 ```
 試行1: 「再試行」をクリック
 試行2: 「再試行」をクリック
+試行3: 「再試行」をクリック
+試行4: ページを更新
+```
+
+サービスの中断が永久的なブロッカーにはなりません。
+
+## 何が記録されるか
+
+コンソール出力 (`[Copilot Continue]`)：
+
+```
+[Copilot Continue] 長時間作業に「続ける」をクリック
+[Copilot Continue] リポジトリアクセスに「許可」をクリック
+[Copilot Continue] 「再試行」をクリック (試行2/3)
+[Copilot Continue] 3回の試行失敗後にページを更新
+```
+
+ブラウザのデベロッパーツール（F12）を開いて進行を監視します。
+
+## カスタマイズ
+
+スクリプトは簡単なJavaScriptです。フォークして修正：
+
+```javascript
+// チェック間隔を変更
+const CHECK_INTERVAL = 500; // ms
+
+// 新しいパターンを追加
+const PATTERNS = [
+  { text: "Your custom message", action: "Continue" },
+  // ...
+];
+```
+
+## 技術的な詳細
+
+### パターンマッチング
+
+```javascript
+const messages = [
+  "Copilotがこの問題にしばらく取り組んでいます",
+  "ターミナルでコマンドを実行",
+  "反復を続ける",
+  "タスクの実行を許可",
+  "テストの実行を許可",
+];
+
+function checkForPrompts() {
+  const pageText = document.body.innerText;
+  for (const msg of messages) {
+    if (pageText.includes(msg)) {
+      findAndClickButton("Continue");
+      return;
+    }
+  }
+}
+```
+
+### ボタン検出
+
+```javascript
+function findAndClickButton(label) {
+  const buttons = document.querySelectorAll("button, [role='button
