@@ -244,4 +244,59 @@ function checkForPrompts() {
 
 ```javascript
 function findAndClickButton(label) {
-  const buttons = document.querySelectorAll("button, [role='button
+  const buttons = document.querySelectorAll("button, [role='button']");
+  for (const btn of buttons) {
+    if (btn.textContent.trim() === label) {
+      btn.click();
+      console.log(`[Copilot Continue] "${label}"をクリック`);
+      return true;
+    }
+  }
+  return false;
+}
+```
+
+### 環境検出
+
+VS Code Webでのみ動作：
+
+```javascript
+const isVSCodeWeb = 
+  location.hostname.includes("vscode.dev") ||
+  location.hostname.includes("github.dev") ||
+  location.hostname.includes("github.com");
+
+if (!isVSCodeWeb) return;
+```
+
+## 権限
+
+スクリプトは最小の権限を要求します：
+
+- **activeTab** - VS Codeページとやり取りするため
+- **ホスト権限** - vscode.dev、github.dev
+
+**データ収集はありません。** すべてがローカルで実行されます。
+
+## 検討した代替案
+
+### ブラウザ自動化（Playwright/Puppeteer）
+
+より強力ですが、別のプロセスを必要とします。ユーザースクリプトアプローチはより簡単で、一度インストールすればいつでも動作します。
+
+### VS Code拡張機能
+
+VS Code拡張APIアクセスが必要になり、配布が複雑になります。ユーザースクリプトはどんなブラウザでも動作します。
+
+### 正式なCopilot設定
+
+GitHubが「自動続行」設定を追加できるかもしれません。それまでは、このスクリプトがそのギャップを埋めます。
+
+## トラブルシューティング
+
+**動かない？**
+- VS Code Webにいることを確認（vscode.dev、github.dev）
+- DevTools（F12）を開いて`[Copilot Continue]`ログを確認
+- ユーザースクリプトマネージャーがスクリプトを有効にしていることを確認
+
+**
