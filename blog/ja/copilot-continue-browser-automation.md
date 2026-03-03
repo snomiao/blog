@@ -299,4 +299,44 @@ GitHubが「自動続行」設定を追加できるかもしれません。そ�
 - DevTools（F12）を開いて`[Copilot Continue]`ログを確認
 - ユーザースクリプトマネージャーがスクリプトを有効にしていることを確認
 
-**
+**間違ったボタンをクリックする？**
+- スクリプトはテキストを正確にマッチします。Copilotのメッセージが変更された場合、パターンを更新する必要があります。
+
+**パフォーマンスの問題？**
+- 1秒のチェック間隔は無視できる程度です。ページが遅い場合は、他の拡張機能をチェックしてください。
+
+## インストール
+
+**ユーザースクリプト:**
+```
+https://raw.githubusercontent.com/snomiao/copilot-continue.user.js/main/copilot-continue.user.js
+```
+
+**Chrome拡張機能:**
+クローンしたリポジトリから未パッケージをロード
+
+**GitHub:** [github.com/snomiao/copilot-continue.user.js](https://github.com/snomiao/copilot-continue.user.js)
+
+---
+
+## 哲学
+
+AIアシスタントは援助すべきであり、停止するべきではありません。
+
+人間の確認はその役割を持っています - セキュリティのため、監視のため、制御のため。しかし、「はい、続ける」という反復的なプロンプトは意味のある監視ではありません。それは摩擦です。
+
+明白なものを自動化します。人間の注意を重要なところに集中させます。
+
+---
+
+## 試してみてください
+
+**インストール:** 上記のユーザースクリプトリンクをTampermonkeyと共にクリックしてください
+
+**GitHub:** [github.com/snomiao/copilot-continue.user.js](https://github.com/snomiao/copilot-continue.user.js)
+
+**関連:** [claude-code-execute](https://github.com/snomiao/claude-code-execute) - Claudeのための同様の自動化
+
+---
+
+*Snowstar MiaoはAIが仕事をすることを可能にするツールを構築します。*
