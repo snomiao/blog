@@ -2,6 +2,7 @@
 title: "Automating AI Coding Assistants in the Browser"
 description: "How copilot-continue.user.js keeps GitHub Copilot running unattended by automatically handling interruptions."
 pubDate: 2026-03-02
+tags: ["ai", "automation", "browser"]
 ---
 
 *Let the AI keep working.*

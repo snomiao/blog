@@ -2,6 +2,7 @@
 title: "Building a Trilingual Input Method: Chinese, Japanese, and English in One Keyboard"
 description: "How I built a unified input method that lets you type Chinese (Pinyin + Wubi), Japanese (Romaji), and English simultaneously - without ever switching IME."
 pubDate: 2026-03-01
+tags: ["keyboard", "tools", "i18n"]
 ---
 
 *Type three languages without switching. Built on RIME, powered by open source.*

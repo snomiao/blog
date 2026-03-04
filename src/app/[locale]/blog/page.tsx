@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { FormattedDate } from "@/components/FormattedDate";
 import { Header } from "@/components/Header";
-import { getAllEnglishPosts } from "@/lib/posts";
+import { getAllEnglishPosts, tagToSlug } from "@/lib/posts";
 import { generateBlogIndexHreflang } from "@/lib/hreflang";
 import { useIntlayer } from "next-intlayer/server";
 
@@ -42,6 +42,19 @@ export default async function BlogListPage({ params }: PageProps) {
                     <FormattedDate date={post.pubDate} />
                   </p>
                 </Link>
+                {post.tags.length > 0 && (
+                  <div className="post-tags">
+                    {post.tags.map((tag) => (
+                      <Link
+                        key={tag}
+                        href={`/${locale}/blog/tags/${tagToSlug(tag)}/`}
+                        className="tag"
+                      >
+                        {tag}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </li>
             ))}
           </ul>

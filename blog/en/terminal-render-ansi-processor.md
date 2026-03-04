@@ -2,6 +2,7 @@
 title: "Decoding ANSI: Building a Terminal Output Processor"
 description: "How terminal-render parses escape sequences and control characters to extract clean text from raw terminal output."
 pubDate: 2026-03-02
+tags: ["terminal", "javascript", "cli"]
 ---
 
 *Your terminal speaks a hidden language.*

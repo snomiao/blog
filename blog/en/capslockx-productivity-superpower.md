@@ -2,6 +2,7 @@
 title: "How I Turned Caps Lock Into a Productivity Superpower"
 description: "Transform the most useless key on your keyboard into a command center for mouse-free computing with CapsLockX."
 pubDate: 2026-03-01
+tags: ["productivity", "keyboard", "tools"]
 ---
 
 *Operate your computer like a hacker — without touching the mouse*

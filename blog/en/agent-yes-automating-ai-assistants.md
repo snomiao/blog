@@ -2,6 +2,7 @@
 title: "The 'Yes Man' Pattern: Automating AI Coding Assistants"
 description: "How to run Claude, Copilot, Gemini, and other AI CLI tools hands-free with automatic prompt handling."
 pubDate: 2026-03-01
+tags: ["ai", "automation", "cli"]
 ---
 
 *Let the AI do its thing. Stop babysitting prompts.*

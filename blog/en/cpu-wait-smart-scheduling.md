@@ -2,6 +2,7 @@
 title: "Smart Task Scheduling with CPU Monitoring"
 description: "How cpu-wait prevents system overload by running heavy tasks only when your machine has capacity."
 pubDate: 2026-03-02
+tags: ["javascript", "performance", "cli"]
 ---
 
 *Wait for idle. Then execute.*

@@ -2,6 +2,7 @@
 title: "Beyond Promises: Stream Processing with the WebStreams API"
 description: "How sflow brings functional programming patterns to JavaScript streams - without the complexity of RxJS."
 pubDate: 2026-03-01
+tags: ["javascript", "webstreams", "async"]
 ---
 
 *Process data like arrays. Handle async like promises. Scale like streams.*

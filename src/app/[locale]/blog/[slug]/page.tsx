@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { FormattedDate } from "@/components/FormattedDate";
 import { Header } from "@/components/Header";
 import { StreamingTranslation } from "@/components/StreamingTranslation";
 import { isValidLang } from "@/lib/languages";
-import { getPost, getPostSlugs } from "@/lib/posts";
+import { getPost, getPostSlugs, tagToSlug } from "@/lib/posts";
 import { generateBlogPostHreflang } from "@/lib/hreflang";
 import { useIntlayer } from "next-intlayer/server";
 import { getConfiguration } from "intlayer";
@@ -111,6 +112,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const displayTitle = post?.title ?? english?.title ?? "";
   const displayDate = post?.pubDate ?? english?.pubDate ?? new Date();
   const displayUpdatedDate = post?.updatedDate ?? english?.updatedDate;
+  const displayTags = post?.tags ?? english?.tags ?? [];
 
   return (
     <>
@@ -130,6 +132,19 @@ export default async function BlogPostPage({ params }: PageProps) {
                 )}
               </div>
               <h1>{displayTitle}</h1>
+              {displayTags.length > 0 && (
+                <div className="post-tags post-tags--centered">
+                  {displayTags.map((tag) => (
+                    <Link
+                      key={tag}
+                      href={`/${locale}/blog/tags/${tagToSlug(tag)}/`}
+                      className="tag"
+                    >
+                      {tag}
+                    </Link>
+                  ))}
+                </div>
+              )}
               <hr />
             </div>
             {/* Content — streams in via Suspense for non-English */}

@@ -2,6 +2,7 @@
 title: "Conflict-Free Sync: Building Offline-First Apps with CRDTs"
 description: "How to sync data across devices without conflicts using keyv-crdt - a practical CRDT implementation for JavaScript/TypeScript apps."
 pubDate: 2026-03-01
+tags: ["database", "javascript", "sync"]
 ---
 
 *Your users go offline. Your data stays consistent. Here's how.*

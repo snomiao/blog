@@ -2,6 +2,7 @@
 title: "Hello World"
 description: "The first post on snomiao's blog."
 pubDate: 2025-02-19
+tags: ["intro"]
 ---
 
 Welcome to my blog. This is the first post.

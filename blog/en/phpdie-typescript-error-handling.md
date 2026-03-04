@@ -2,6 +2,7 @@
 title: "PHP's `or die()` in TypeScript (With Proper Type Narrowing)"
 description: "A tiny utility that brings PHP's inline error handling pattern to TypeScript - and makes the type system happy."
 pubDate: 2026-03-01
+tags: ["typescript", "javascript", "patterns"]
 ---
 
 *Sometimes the old ways are the best ways.*

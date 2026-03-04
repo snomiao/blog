@@ -2,6 +2,7 @@
 title: "Using GitHub as a Free Database"
 description: "How keyv-github turns any GitHub repository into a serverless key-value store - with zero infrastructure costs."
 pubDate: 2026-03-02
+tags: ["database", "github", "tools"]
 ---
 
 *Your database just became a git repository.*
