@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useIntlayer, useLocale } from "next-intlayer/server";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Header() {
   const { siteName, home, blog, about, githubLabel } = useIntlayer("navigation");
@@ -16,6 +17,7 @@ export function Header() {
           <Link href={`/${locale}/blog`}>{blog}</Link>
           <Link href={`/${locale}/about`}>{about}</Link>
         </div>
+        <LanguageSwitcher currentLocale={locale} />
         <div className="social-links">
           <a href="https://github.com/snomiao" target="_blank" rel="noreferrer">
             <span className="sr-only">{githubLabel}</span>
