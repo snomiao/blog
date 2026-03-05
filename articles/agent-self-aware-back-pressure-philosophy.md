@@ -9,7 +9,7 @@ publication_name: "axon_insight"
 
 # エージェント自己認識の哲学：バックプレッシャーを無駄にするな
 
-![don't waste your back pressure](https://ghuntley.com/content/images/2026/01/Bright-lens-flare-with-warm-terracotta-and-cool-teal-tones--a-symbolic-traditional-tattoo-art-print-of-a-stalled-wheel-and-AI-robot--in-vibrant-colors--retro-flair--complex-ornamental-style-on-a-white-background--showcasi.jpg)
+![don't waste your back pressure](https://raw.githubusercontent.com/snomiao/blog/main/images/back-pressure-hero.jpg)
 
 *本記事は Geoffrey Huntley 氏の ["don't waste your back pressure"](https://ghuntley.com/pressure/) を翻訳・解説したものです。*
 
