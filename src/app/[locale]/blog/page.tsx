@@ -13,7 +13,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const { title, description } = useIntlayer("pages").blog;
+  const { title, description } = useIntlayer("blog-page", locale);
   const hreflang = generateBlogIndexHreflang(locale);
 
   return {
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function BlogListPage({ params }: PageProps) {
   const { locale } = await params;
   const posts = await getAllEnglishPosts();
-  const { noPosts } = useIntlayer("pages").blog;
+  const { noPosts } = useIntlayer("blog-page", locale);
 
   return (
     <>

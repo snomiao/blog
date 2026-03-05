@@ -9,8 +9,8 @@ interface PageProps {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  await params; // Ensure params is awaited
-  const { title, description } = useIntlayer("pages").about;
+  const { locale } = await params;
+  const { title, description } = useIntlayer("about-page", locale);
 
   return {
     title,
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function AboutPage({ params }: PageProps) {
-  await params;
-  const { title, content } = useIntlayer("pages").about;
+  const { locale } = await params;
+  const { title, content } = useIntlayer("about-page", locale);
 
   return (
     <>

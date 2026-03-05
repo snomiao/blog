@@ -6,7 +6,7 @@ const footerContent = {
     copyright: t({
       en: "snomiao. All rights reserved.",
       zh: "雪喵。保留所有权利。",
-      "zh-TW": "雪喵。保留所有權利。",
+      "zh-Hant": "雪喵。保留所有權利。",
       ja: "snomiao。全著作権所有。",
       ko: "snomiao. 모든 권리 보유.",
       es: "snomiao. Todos los derechos reservados.",

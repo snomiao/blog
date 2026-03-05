@@ -2,7 +2,7 @@
 export const BLOG_LOCALES = [
   "en",
   "zh",
-  "zh-TW",
+  "zh-Hant",
   "ja",
   "ko",
   "es",
@@ -28,7 +28,7 @@ export type BlogLocale = (typeof BLOG_LOCALES)[number];
 export const LOCALE_LABELS: Record<string, string> = {
   en: "English",
   zh: "简体中文",
-  "zh-TW": "繁體中文",
+  "zh-Hant": "繁體中文",
   ja: "日本語",
   ko: "한국어",
   es: "Español",
@@ -52,7 +52,7 @@ export const LOCALE_LABELS: Record<string, string> = {
 export const LANG_TAGS: Record<string, string> = {
   en: "en",
   zh: "zh-Hans",
-  "zh-TW": "zh-Hant",
+  "zh-Hant": "zh-Hant",
   ja: "ja",
   ko: "ko",
   es: "es",
@@ -90,7 +90,7 @@ export function getLangTag(locale: string): string {
 // Full language names for translation API
 export const LOCALE_NAMES: Record<string, string> = {
   zh: "Simplified Chinese",
-  "zh-TW": "Traditional Chinese",
+  "zh-Hant": "Traditional Chinese",
   ja: "Japanese",
   ko: "Korean",
   es: "Spanish",
@@ -115,7 +115,7 @@ export function getDateLocale(locale: string): string {
   const dateLocaleMap: Record<string, string> = {
     en: "en-US",
     zh: "zh-CN",
-    "zh-TW": "zh-TW",
+    "zh-Hant": "zh-TW",
     ja: "ja-JP",
     ko: "ko-KR",
     es: "es-ES",

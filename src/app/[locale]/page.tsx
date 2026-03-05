@@ -11,7 +11,15 @@ interface PageProps {
 
 export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
-  const { title } = useIntlayer("pages").home;
+  const {
+    title,
+    tagline,
+    featured,
+    recentPosts: recentPostsLabel,
+    browseByTopic,
+    viewAllPosts,
+    viewAllTags,
+  } = useIntlayer("home-page", locale);
   const posts = await getAllEnglishPosts();
   const tags = await getAllTags("en");
 
@@ -28,12 +36,12 @@ export default async function HomePage({ params }: PageProps) {
       <main>
         <section className="hero-section">
           <h1>{title}</h1>
-          <p className="hero-tagline">Thoughts on software, tools, and ideas.</p>
+          <p className="hero-tagline">{tagline}</p>
         </section>
 
         {featuredPost && (
           <section className="featured-section">
-            <h2 className="section-title">Featured</h2>
+            <h2 className="section-title">{featured}</h2>
             <article className="featured-post">
               <Link href={`/${locale}/blog/${featuredPost.slug}/`}>
                 <h3 className="featured-title">{featuredPost.title}</h3>
@@ -61,7 +69,7 @@ export default async function HomePage({ params }: PageProps) {
 
         {recentPosts.length > 0 && (
           <section className="recent-section">
-            <h2 className="section-title">Recent Posts</h2>
+            <h2 className="section-title">{recentPostsLabel}</h2>
             <ul className="post-list post-list--compact">
               {recentPosts.map((post) => (
                 <li key={post.slug}>
@@ -88,14 +96,14 @@ export default async function HomePage({ params }: PageProps) {
               ))}
             </ul>
             <p className="view-all">
-              <Link href={`/${locale}/blog/`}>View all posts →</Link>
+              <Link href={`/${locale}/blog/`}>{viewAllPosts} →</Link>
             </p>
           </section>
         )}
 
         {popularTags.length > 0 && (
           <section className="tags-section">
-            <h2 className="section-title">Browse by Topic</h2>
+            <h2 className="section-title">{browseByTopic}</h2>
             <div className="tags-list">
               {popularTags.map((tagInfo) => (
                 <Link
@@ -109,7 +117,7 @@ export default async function HomePage({ params }: PageProps) {
               ))}
             </div>
             <p className="view-all">
-              <Link href={`/${locale}/blog/tags/`}>View all tags →</Link>
+              <Link href={`/${locale}/blog/tags/`}>{viewAllTags} →</Link>
             </p>
           </section>
         )}

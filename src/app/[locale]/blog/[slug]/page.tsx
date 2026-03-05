@@ -14,9 +14,6 @@ import { getConfiguration } from "intlayer";
 
 export const maxDuration = 60;
 
-// Force dynamic for non-English locales so after() fires reliably.
-// English posts are static. Translated posts become static after commit-back.
-export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
 interface PageProps {
@@ -59,7 +56,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 function TranslationSkeleton() {
-  const { translating, translatingWithAI } = useIntlayer("pages").translation;
+  const { translating, translatingWithAI } = useIntlayer("translation", "en");
 
   return (
     <div className="translation-skeleton" aria-busy="true" aria-label={translating}>
@@ -100,7 +97,7 @@ async function PostContent({ locale, slug }: { locale: string; slug: string }) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { locale, slug } = await params;
-  const { lastUpdated } = useIntlayer("pages").translation;
+  const { lastUpdated } = useIntlayer("translation", locale);
 
   // Load the post to get metadata for shell
   const post = await getPost(locale, slug);

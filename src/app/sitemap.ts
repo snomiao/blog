@@ -7,7 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllEnglishPosts();
 
   const englishEntries: MetadataRoute.Sitemap = posts.map((p) => ({
-    url: `${baseUrl}/blog/${p.slug}`,
+    url: `${baseUrl}/en/blog/${p.slug}`,
     lastModified: p.updatedDate ?? p.pubDate,
   }));
 
@@ -19,9 +19,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   return [
-    { url: baseUrl },
-    { url: `${baseUrl}/blog` },
-    { url: `${baseUrl}/about` },
+    { url: `${baseUrl}/en` },
+    { url: `${baseUrl}/en/blog` },
+    { url: `${baseUrl}/en/about` },
     ...englishEntries,
     ...translatedEntries,
   ];

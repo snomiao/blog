@@ -6,7 +6,7 @@ const navigationContent = {
     siteName: t({
       en: "snomiao blog",
       zh: "雪喵的博客",
-      "zh-TW": "雪喵的部落格",
+      "zh-Hant": "雪喵的部落格",
       ja: "snomiao ブログ",
       ko: "snomiao 블로그",
       es: "Blog de snomiao",
@@ -27,7 +27,7 @@ const navigationContent = {
     home: t({
       en: "Home",
       zh: "首页",
-      "zh-TW": "首頁",
+      "zh-Hant": "首頁",
       ja: "ホーム",
       ko: "홈",
       es: "Inicio",
@@ -48,7 +48,7 @@ const navigationContent = {
     blog: t({
       en: "Blog",
       zh: "博客",
-      "zh-TW": "部落格",
+      "zh-Hant": "部落格",
       ja: "ブログ",
       ko: "블로그",
       es: "Blog",
@@ -69,7 +69,7 @@ const navigationContent = {
     about: t({
       en: "About",
       zh: "关于",
-      "zh-TW": "關於",
+      "zh-Hant": "關於",
       ja: "について",
       ko: "소개",
       es: "Acerca de",
@@ -90,7 +90,7 @@ const navigationContent = {
     githubLabel: t({
       en: "snomiao on GitHub",
       zh: "snomiao 的 GitHub",
-      "zh-TW": "snomiao 的 GitHub",
+      "zh-Hant": "snomiao 的 GitHub",
       ja: "GitHub の snomiao",
       ko: "GitHub의 snomiao",
       es: "snomiao en GitHub",

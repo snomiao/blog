@@ -13,8 +13,8 @@ export async function GET() {
     <item>
       <title><![CDATA[${p.title}]]></title>
       <description><![CDATA[${p.description}]]></description>
-      <link>${baseUrl}/blog/${p.slug}/</link>
-      <guid>${baseUrl}/blog/${p.slug}/</guid>
+      <link>${baseUrl}/en/blog/${p.slug}/</link>
+      <guid>${baseUrl}/en/blog/${p.slug}/</guid>
       <pubDate>${p.pubDate.toUTCString()}</pubDate>
     </item>`,
     )

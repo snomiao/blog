@@ -1,6 +1,6 @@
 export const SUPPORTED_LANGUAGES: Record<string, string> = {
   zh: "Chinese (Simplified)",
-  "zh-TW": "Chinese (Traditional)",
+  "zh-Hant": "Chinese (Traditional)",
   ja: "Japanese",
   ko: "Korean",
   es: "Spanish",
@@ -22,7 +22,8 @@ export const SUPPORTED_LANGUAGES: Record<string, string> = {
 
 function normalizeLangCode(code: string): string {
   const lower = code.toLowerCase();
-  if (lower === "zh-tw" || lower === "zh-hk" || lower === "zh-mo") return "zh-TW";
+  if (lower === "zh-tw" || lower === "zh-hk" || lower === "zh-mo" || lower === "zh-hant")
+    return "zh-Hant";
   if (lower.startsWith("zh")) return "zh";
   return lower.split("-")[0]!;
 }
