@@ -9,7 +9,7 @@ publication_name: "axon_insight"
 
 # エージェント自己認識の哲学：バックプレッシャーを無駄にするな
 
-![don't waste your back pressure](https://raw.githubusercontent.com/snomiao/blog/main/images/back-pressure-hero.jpg)
+![don't waste your back pressure](https://raw.githubusercontent.com/snomiao/snomiao/main/images/back-pressure-hero.jpg)
 
 *本記事は Geoffrey Huntley 氏の ["don't waste your back pressure"](https://ghuntley.com/pressure/) を翻訳・解説したものです。*
 
