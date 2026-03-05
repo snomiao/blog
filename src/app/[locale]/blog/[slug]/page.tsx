@@ -110,17 +110,35 @@ export default async function BlogPostPage({ params }: PageProps) {
   const displayDate = post?.pubDate ?? english?.pubDate ?? new Date();
   const displayUpdatedDate = post?.updatedDate ?? english?.updatedDate;
   const displayTags = post?.tags ?? english?.tags ?? [];
+  const readingTime = post?.readingTime ?? english?.readingTime;
+
+  const description = post?.description ?? english?.description ?? "";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: displayTitle,
+    description,
+    datePublished: displayDate.toISOString(),
+    ...(displayUpdatedDate && { dateModified: displayUpdatedDate.toISOString() }),
+    author: { "@type": "Person", name: "snomiao", url: "https://snomiao.com" },
+    url: `https://blog.snomiao.com/${locale}/blog/${slug}`,
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Header />
-      <main>
+      <main id="main-content">
         <article>
           <div className="prose">
             {/* Shell — renders immediately */}
             <div className="post-title">
               <div className="post-date">
                 <FormattedDate date={displayDate} />
+                {readingTime && <span className="reading-time"> · {readingTime} min read</span>}
                 {displayUpdatedDate && (
                   <div className="last-updated">
                     {lastUpdated}

@@ -22,7 +22,7 @@ export default async function TagsPage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <section>
           <h1>Tags</h1>
           <div className="tags-list">

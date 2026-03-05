@@ -8,6 +8,15 @@ export function Footer() {
   return (
     <footer>
       &copy; {year} {copyright}
+      <div className="footer-links">
+        <a href="https://snomiao.com" target="_blank" rel="noreferrer">
+          snomiao.com
+        </a>
+        <span className="footer-sep">|</span>
+        <a href="/api/rss" target="_blank" rel="noreferrer">
+          RSS
+        </a>
+      </div>
       <div className="social-links">
         <a href="https://github.com/snomiao" target="_blank" rel="noreferrer">
           <span className="sr-only">{githubLabel}</span>

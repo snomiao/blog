@@ -31,7 +31,7 @@ export default async function BlogListPage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <section>
           <ul className="post-list">
             {posts.map((post) => (

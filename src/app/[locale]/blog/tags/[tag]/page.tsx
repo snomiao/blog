@@ -46,7 +46,7 @@ export default async function TagPage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <section>
           <div className="tag-header">
             <Link href={`/${locale}/blog/tags/`} className="back-link">

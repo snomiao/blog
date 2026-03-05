@@ -11,7 +11,10 @@
     "pre-commit": "npx lint-staged"
   },
   "lint-staged": {
-    "*.{js,ts,jsx,tsx,mjs,cjs}": ["oxlint --fix", "oxfmt --write"]
+    "*.{js,ts,jsx,tsx,mjs,cjs}": [
+      "oxlint --fix",
+      "oxfmt --write"
+    ]
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.45",
@@ -27,6 +30,10 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
+    "rehype": "^13.0.2",
+    "rehype-highlight": "^7.0.2",
+    "rehype-parse": "^9.0.1",
+    "rehype-stringify": "^10.0.1",
     "remark": "^15.0.0",
     "remark-gfm": "^4.0.1",
     "remark-html": "^16.0.1",

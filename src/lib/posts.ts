@@ -4,6 +4,8 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
+import { rehype } from "rehype";
+import rehypeHighlight from "rehype-highlight";
 
 const BLOG_DIR = path.join(process.cwd(), "blog");
 
@@ -18,6 +20,7 @@ export interface Post {
   tags: string[];
   contentHtml: string;
   rawContent: string;
+  readingTime: number;
 }
 
 export interface TagInfo {
@@ -69,10 +72,18 @@ export async function getPost(lang: string, slug: string): Promise<Post | null> 
   const fileContent = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(fileContent);
 
-  const processed = await remark()
+  const remarkProcessed = await remark()
     .use(remarkGfm)
     .use(remarkHtml, { sanitize: false })
     .process(content);
+
+  // Apply syntax highlighting via rehype
+  const highlighted = await rehype()
+    .use(rehypeHighlight, { detect: true })
+    .process(remarkProcessed.toString());
+
+  const wordCount = content.split(/\s+/).length;
+  const readingTime = Math.max(1, Math.round(wordCount / 200));
 
   return {
     slug,
@@ -83,8 +94,9 @@ export async function getPost(lang: string, slug: string): Promise<Post | null> 
     updatedDate: data["updatedDate"] ? new Date(data["updatedDate"] as string) : undefined,
     heroImage: data["heroImage"] as string | undefined,
     tags: (data["tags"] as string[] | undefined) ?? [],
-    contentHtml: processed.toString(),
+    contentHtml: highlighted.toString(),
     rawContent: content,
+    readingTime,
   };
 }
 

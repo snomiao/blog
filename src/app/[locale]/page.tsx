@@ -33,7 +33,7 @@ export default async function HomePage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <section className="hero-section">
           <h1>{title}</h1>
           <p className="hero-tagline">{tagline}</p>
