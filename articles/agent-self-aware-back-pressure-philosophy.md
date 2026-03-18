@@ -35,6 +35,8 @@ AIエージェントが実用化され始めた現代において、私たちエ
 
 https://banay.me/dont-waste-your-backpressure/?ref=ghuntley.com
 
+![back pressure for agents](https://ghuntley.com/content/images/thumbnail/plot_0.png)
+
 *これを読んで、内面化してほしい。*
 
 ---
