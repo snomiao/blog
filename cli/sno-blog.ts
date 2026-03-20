@@ -5,8 +5,7 @@ import matter from "gray-matter";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
-const BLOG_ROOT = path.resolve(import.meta.dir, "..");
-const BLOG_DIR = path.join(BLOG_ROOT, "blog");
+const BLOG_DIR = path.join(process.cwd(), "blog");
 
 interface PostFrontmatter {
   title: string;
