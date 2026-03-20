@@ -1,6 +1,9 @@
 {
-  "name": "blog",
-  "version": "0.0.1",
+  "name": "sno-blog",
+  "version": "0.1.0",
+  "bin": {
+    "sno-blog": "./cli/sno-blog.ts"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -38,12 +41,14 @@
     "remark-gfm": "^4.0.1",
     "remark-html": "^16.0.1",
     "sharp": "^0.34.3",
-    "streamdown": "^2.3.0"
+    "streamdown": "^2.3.0",
+    "yargs": "^18.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/yargs": "^17.0.35",
     "lint-staged": "^16.2.7",
     "oxfmt": "^0.33.0",
     "oxlint": "^1.48.0",
